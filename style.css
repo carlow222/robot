@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.character-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+}
+
+.character-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+}
+
+.character.bounce {
+    animation: bounce 0.5s ease;
+}
+
+.character.shake {
+    animation: shake 0.5s ease;
+}
+
+.antenna-light {
+    animation: pulse 2s infinite;
+}
+
+.sensor-led {
+    animation: blink 1.5s infinite;
+}
+
+.led-strip {
+    fill: #3b82f6;
+    animation: ledPulse 2s infinite;
+}
+
+.pupil {
+    transition: all 0.3s ease;
+}
+
+.mouth-text {
+    animation: textGlow 2s infinite;
+}
+
+.left-arm {
+    transition: transform 0.4s ease;
+    transform-origin: 47.5px 140px;
+}
+
+.right-arm {
+    transition: transform 0.4s ease;
+    transform-origin: 152.5px 140px;
+}
+
+.left-arm.raised {
+    transform: rotate(-100deg);
+}
+
+.right-arm.raised {
+    transform: rotate(100deg);
+}
+
+.message-bubble {
+    margin-top: 15px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-size: 1em;
+    font-weight: bold;
+    color: #1e293b;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+.message-bubble.show {
+    opacity: 1;
+}
+
+#webcam-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#webcam-container canvas {
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    max-width: 320px;
+}
+
+.controls {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+}
+
+.btn-start:active {
+    transform: translateY(0);
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 1.1em;
+    color: #475569;
+    font-weight: 500;
+}
+
+.movement-level {
+    margin-top: 15px;
+}
+
+.level-bar {
+    width: 100%;
+    height: 20px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.level-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+#level-text {
+    font-size: 0.9em;
+    color: #64748b;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+@keyframes ledPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes textGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.character.color-blue .led-strip {
+    fill: #3b82f6;
+}
+
+.character.color-red .led-strip {
+    fill: #ef4444;
+}
+
+.character.color-green .led-strip {
+    fill: #10b981;
+}
+
+.character.color-yellow .led-strip {
+    fill: #f59e0b;
+}
+
+.character.color-purple .led-strip {
+    fill: #8b5cf6;
+}
+
+/* Animaciones deshabilitadas para evitar conflictos con brazos levantados */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    
+    .character-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .character {
+        max-width: 160px;
+    }
+
+    #webcam-container canvas {
+        max-width: 280px;
+        width: 100%;
+    }
+
+    .controls {
+        padding: 20px;
+    }
+
+    .btn-start {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+
+    .status {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+
+    .character-container {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .character {
+        max-width: 140px;
+    }
+
+    #webcam-container canvas {
+        max-width: 240px;
+        width: 100%;
+    }
+
+    .controls {
+        padding: 15px;
+    }
+
+    .btn-start {
+        padding: 10px 25px;
+        font-size: 0.9em;
+    }
+
+    .status {
+        font-size: 0.9em;
+        margin-top: 10px;
+    }
+
+    .movement-level {
+        margin-top: 10px;
+    }
+
+    .level-bar {
+        height: 16px;
+    }
+
+    #level-text {
+        font-size: 0.8em;
+    }
+
+    .message-bubble {
+        font-size: 0.9em;
+        padding: 8px 15px;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.3em;
+    }
+
+    .character {
+        max-width: 120px;
+    }
+
+    #webcam-container canvas {
+        max-width: 200px;
+    }
+
+    .btn-start {
+        padding: 8px 20px;
+        font-size: 0.85em;
+    }
+}
